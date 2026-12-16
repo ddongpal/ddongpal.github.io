@@ -1,0 +1,29 @@
+<div class="container-fluid justify-content-center">
+
+  {%- assign unfocused_color = "1565C0" -%}
+
+  {% for account in site.author %}
+
+    {%- assign service_name = account[0] -%}
+    {%- assign service_data = site.data.social-media[service_name] -%}
+    {%- if service_data -%}
+    <a class="social mx-1"  href="{{ service_data.url }}{{ account[1] }}"
+       style="color: #{{ unfocused_color }}"
+       onMouseOver="this.style.color='#{{ service_data.color }}'"
+       onMouseOut="this.style.color='#{{ unfocused_color }}'">
+      <i class="{{ service_data.icon }} fa-2x"></i>
+    </a>
+    {%- endif -%}
+
+  {% endfor %}
+
+  <!-- Discrete tools link -->
+  <a class="social mx-1" href="/mytools/"
+     style="color: #{{ unfocused_color }}; opacity: 0.5;"
+     onMouseOver="this.style.color='#{{ unfocused_color }}'; this.style.opacity='1';"
+     onMouseOut="this.style.color='#{{ unfocused_color }}'; this.style.opacity='0.5';"
+     title="Personal Tools">
+    <i class="fas fa-toolbox fa-2x"></i>
+  </a>
+
+</div> 

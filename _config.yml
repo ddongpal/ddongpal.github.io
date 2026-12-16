@@ -1,0 +1,84 @@
+### Site Settings ###
+title               : Jamshid Ganiev
+description         : >-
+  Integrated MS-PhD student @ Inha University.
+baseurl             : ""
+repository          : https://github.com/Jamshid-Ganiev/Jamshid-Ganiev.github.io
+remote_theme        : YoussefRaafatNasry/portfolYOU
+open_new_tab        : false
+
+
+### Plugins ###
+plugins:
+  - jemoji
+
+
+### Navbar Settings ###
+nav_exclude:                                            # The following paths are excluded from navbar
+  - pages/tags.html
+  - pages/404.html
+  - pages/index.md
+  - pages/about.md
+  - pages/projects.html
+  - pages/search.json
+
+
+
+### Author Info ###
+author:
+  name              : Jamshid Ganiev
+  image             : https://cvl.inha.ac.kr/media/resource/jamshid-%EB%B0%B0%EA%B2%BD%EC%A0%9C%EA%B1%B0.png
+  scholar           : https://scholar.google.com/citations?user=xnwvgfYAAAAJ&hl=en
+  email             : jamesganiev227@gmail.com
+  github            : Jamshid-Ganiev
+  linkedin          : jamshid-ganiev
+
+
+
+
+### Collections ###
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name
+  publications:
+    output: true
+    permalink: /publications/:name
+
+
+### Analytics ###
+analytics:
+  enabled: true
+  google:
+    tracking_id: G-3XZ9QTZM4Z
+
+
+### Buy me a coffee ###
+buymeacoffee:
+  enabled: true
+  username: jamshidgani
+  color: "#007bff"
+  message: "Thank you for visiting."
+  description: "Support me on Buy me a coffee!"
+
+
+### Defaults for collections ###
+defaults:
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "page"
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      layout: "page"
+
+
+### Exclude from processing ###
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - "*.log"

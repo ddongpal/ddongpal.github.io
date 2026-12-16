@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showtime - Real-time Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #ddeeff 0%, #eef5ff 50%, #d8eeff 100%);
+        }
+
+        .clock-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* ── Analog Clock ── */
+        .analog-clock {
+            position: relative;
+            width: 260px;
+            height: 260px;
+        }
+
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 35%, #f8f5ef, #ede9df);
+            box-shadow:
+                0 8px 32px rgba(100, 120, 160, 0.22),
+                inset 0 2px 6px rgba(255,255,255,0.6),
+                inset 0 -2px 6px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        /* Hour numbers */
+        .clock-face .number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 14px;
+            transform-origin: center center;
+        }
+
+        .clock-face .number span {
+            font-size: 15px;
+            font-weight: 400;
+            color: #7a7a7a;
+            display: inline-block;
+            /* counter-rotate the text so it stays upright */
+        }
+
+        /* Hands */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 4px;
+        }
+
+        .hour-hand {
+            width: 5px;
+            height: 72px;
+            background: #1a1a1a;
+            margin-left: -2.5px;
+            border-radius: 4px 4px 2px 2px;
+        }
+
+        .minute-hand {
+            width: 3.5px;
+            height: 98px;
+            background: #1a1a1a;
+            margin-left: -1.75px;
+            border-radius: 4px 4px 2px 2px;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 108px;
+            background: #e03030;
+            margin-left: -1px;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Center dot */
+        .center-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: #e03030;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: 0 0 0 2px #fff;
+        }
+
+        /* ── Digital Display ── */
+        .digital-display {
+            text-align: center;
+        }
+
+        .time-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .digital-time {
+            font-size: 52px;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .timezone {
+            font-size: 22px;
+            font-weight: 600;
+            color: #4a90d9;
+            letter-spacing: 1px;
+        }
+
+        .digital-date {
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #555;
+            letter-spacing: 0.3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .analog-clock { width: 200px; height: 200px; }
+            .hour-hand   { height: 54px; }
+            .minute-hand { height: 74px; }
+            .second-hand { height: 84px; }
+            .digital-time { font-size: 38px; }
+            .timezone     { font-size: 17px; }
+            .digital-date { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock-wrapper">
+    <!-- Analog Clock -->
+    <div class="analog-clock">
+        <div class="clock-face" id="clockFace">
+            <!-- numbers injected by JS -->
+            <div class="hand hour-hand"   id="hourHand"></div>
+            <div class="hand minute-hand" id="minuteHand"></div>
+            <div class="hand second-hand" id="secondHand"></div>
+            <div class="center-dot"></div>
+        </div>
+    </div>
+
+    <!-- Digital Display -->
+    <div class="digital-display">
+        <div class="time-row">
+            <span class="digital-time" id="digitalTime"></span>
+            <span class="timezone"     id="timezone"></span>
+        </div>
+        <div class="digital-date" id="digitalDate"></div>
+    </div>
+</div>
+
+<script>
+    // ── Place hour numbers ────────────────────────────────────────────────────
+    (function placeNumbers() {
+        const face   = document.getElementById('clockFace');
+        const radius = 108;   // distance from center
+        const cx     = 130;   // half of 260px
+        const cy     = 130;
+
+        for (let n = 1; n <= 12; n++) {
+            const angleDeg = (n / 12) * 360 - 90;   // 12 o'clock = -90°
+            const rad      = angleDeg * Math.PI / 180;
+            const x        = cx + radius * Math.cos(rad);
+            const y        = cy + radius * Math.sin(rad);
+
+            const el       = document.createElement('span');
+            el.textContent = n;
+            el.style.cssText = `
+                position: absolute;
+                font-size: 15px;
+                font-weight: 400;
+                color: #7a7a7a;
+                transform: translate(-50%, -50%);
+                left: ${x}px;
+                top:  ${y}px;
+            `;
+            face.appendChild(el);
+        }
+    })();
+
+    // ── Detect timezone abbreviation ─────────────────────────────────────────
+    function getTzAbbr() {
+        const full  = Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
+                         .format(new Date());
+        // The abbreviation is the last whitespace-separated token
+        const parts = full.split(' ');
+        return parts[parts.length - 1];
+    }
+
+    // ── Main update loop ──────────────────────────────────────────────────────
+    function update() {
+        const now = new Date();
+        const H   = now.getHours();
+        const M   = now.getMinutes();
+        const S   = now.getSeconds();
+        const ms  = now.getMilliseconds();
+
+        // --- Analog hands (smooth for seconds) ---
+        const secDeg  = (S + ms / 1000) * 6;            // 360/60
+        const minDeg  = (M + S / 60)    * 6;
+        const hourDeg = ((H % 12) + M / 60) * 30;       // 360/12
+
+        document.getElementById('hourHand').style.transform
+            = `rotate(${hourDeg}deg)`;
+        document.getElementById('minuteHand').style.transform
+            = `rotate(${minDeg}deg)`;
+        document.getElementById('secondHand').style.transform
+            = `rotate(${secDeg}deg)`;
+
+        // --- Digital time (24-h display like screenshot) ---
+        const hh = String(H).padStart(2, '0');
+        const mm = String(M).padStart(2, '0');
+        const ss = String(S).padStart(2, '0');
+        document.getElementById('digitalTime').textContent
+            = `${hh}:${mm}:${ss}`;
+
+        // --- Timezone ---
+        document.getElementById('timezone').textContent = getTzAbbr();
+
+        // --- Date: "Wednesday, 11 March 2026" ---
+        const dateStr = now.toLocaleDateString('en-GB', {
+            weekday: 'long',
+            day:     'numeric',
+            month:   'long',
+            year:    'numeric'
+        });
+        document.getElementById('digitalDate').textContent = dateStr;
+    }
+
+    update();
+    setInterval(update, 50);   // ~20 fps for smooth second-hand sweep
+</script>
+</body>
+</html>

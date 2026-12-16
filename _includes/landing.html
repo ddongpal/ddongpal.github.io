@@ -1,0 +1,84 @@
+<div class="landing-container">
+  <div class="landing-header">
+    <img src="{{ site.author.image }}" alt="{{ site.author.name }}" class="profile-photo">
+    <h1 class="landing-name">Hello, I&rsquo;m {{ site.author.name }}</h1>
+  </div>
+
+  <div class="landing-bio">
+    <h2 class="section-heading">About</h2>
+    <p>I&rsquo;m currently pursuing my PhD in Artificial Intelligence in the Department of Electrical and Computer Engineering at Inha University, advised by Prof. <a href="https://cvl.inha.ac.kr/professor.html" target="_blank">Seung-Hwan Bae</a> in the <a href="https://cvl.inha.ac.kr/index.html" target="_blank">Vision & Learning Lab</a>. I&rsquo;m generally interested in computer vision and machine learning, with a recent focus on model compression, multimodal learning, and vision-language models (VLMs).</p>
+
+    <p>Before my graduate studies, I received my BS in Integrated Systems Engineering from Inha University.</p>
+
+    <div class="landing-contact">
+      {% if site.author.scholar %}
+        <a href="{{ site.author.scholar }}" target="_blank" class="contact-link">
+          <i class="fas fa-graduation-cap"></i> Scholar
+        </a>
+      {% endif %}
+      {% if site.author.linkedin %}
+        <a href="https://linkedin.com/in/{{ site.author.linkedin }}" target="_blank" class="contact-link">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+      {% endif %}
+      {% if site.author.github %}
+        <a href="https://github.com/{{ site.author.github }}" target="_blank" class="contact-link">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      {% endif %}
+      {% if site.author.email %}
+        <a href="mailto:{{ site.author.email }}" class="contact-link">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="landing-publications">
+    <h2 class="section-heading">Publications</h2>
+    {%- assign sorted_pubs = site.publications | sort: 'year' | reverse -%}
+    {%- assign pubs_by_year = sorted_pubs | group_by: 'year' -%}
+    {%- for year_group in pubs_by_year -%}
+    <div class="pub-year">{{ year_group.name }}</div>
+    <ul class="pub-rows">
+      {%- for publication in year_group.items -%}
+      {%- assign title_link = publication.paper | default: publication.webpage -%}
+      <li class="pub-row">
+        <div class="pub-row-thumb">
+          {%- if publication.image and publication.image != '' -%}
+            <img src="{{ publication.image }}" alt="{{ publication.name }}" loading="lazy">
+          {%- else -%}
+            <div class="pub-row-thumb-placeholder">Soon</div>
+          {%- endif -%}
+        </div>
+        <div class="pub-row-body">
+          <h3 class="pub-row-title">
+            {%- if title_link and title_link != '' -%}
+              <a href="{{ title_link }}" target="_blank">{{ publication.name }}</a>
+            {%- else -%}
+              {{ publication.name }}
+            {%- endif -%}
+          </h3>
+          <div class="pub-row-authors">{{ publication.description }}</div>
+          <div class="pub-row-venue">{{ publication.tools }}</div>
+          <div class="pub-row-links">
+            {%- if publication.webpage and publication.webpage != '' -%}
+              <a href="{{ publication.webpage }}" target="_blank" class="pub-btn"><i class="fas fa-globe"></i>Project Page</a>
+            {%- endif -%}
+            {%- if publication.paper and publication.paper != '' -%}
+              <a href="{{ publication.paper }}" target="_blank" class="pub-btn"><i class="fas fa-file-alt"></i>Paper</a>
+            {%- endif -%}
+            {%- if publication.code and publication.code != '' -%}
+              <a href="{{ publication.code }}" target="_blank" class="pub-btn"><i class="fab fa-github"></i>Code</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- endfor -%}
+  </div>
+
+</div>
+
+{% include analytics.html %}

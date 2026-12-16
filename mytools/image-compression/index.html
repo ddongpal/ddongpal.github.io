@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Image Compressor | My Tools</title>
+  <meta name="description" content="Compress images while maintaining quality">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/tools-style.css">
+
+  <!-- Theme Script -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="tools-nav">
+    <div class="nav-container">
+      <a href="../" class="nav-brand">
+        <i class="fas fa-arrow-left"></i>
+        Back to Tools
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Main Site</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="tools-container">
+    <a href="../" class="back-link">
+      <i class="fas fa-chevron-left"></i>
+      All Tools
+    </a>
+
+    <header class="page-header" style="text-align: left;">
+      <h1 class="page-title">🖼️ Image Compressor</h1>
+      <p class="page-description">Compress JPG, PNG, and WebP images while maintaining quality. All processing happens in your browser.</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="tool-section">
+      <h2 class="section-title">Upload Image</h2>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-icon">
+          <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <p class="drop-zone-text">Drag & drop an image here</p>
+        <p class="drop-zone-hint">or click to browse • or paste with Ctrl+V</p>
+        <p class="drop-zone-hint" style="margin-top: var(--spacing-xs);">Supports: JPG, JPEG, PNG, WebP (max 50MB)</p>
+      </div>
+      <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/webp">
+    </section>
+
+    <!-- Quality Selection -->
+    <section class="tool-section" id="qualitySection" style="display: none;">
+      <h2 class="section-title">Compression Quality</h2>
+      <div class="quality-selector">
+        <div class="quality-option">
+          <input type="radio" name="quality" id="quality-high" value="0.9">
+          <label for="quality-high">
+            <span class="quality-label">High Quality</span>
+            <span class="quality-detail">90% - Minimal compression</span>
+          </label>
+        </div>
+        <div class="quality-option">
+          <input type="radio" name="quality" id="quality-medium" value="0.7" checked>
+          <label for="quality-medium">
+            <span class="quality-label">Medium</span>
+            <span class="quality-detail">70% - Balanced</span>
+          </label>
+        </div>
+        <div class="quality-option">
+          <input type="radio" name="quality" id="quality-low" value="0.5">
+          <label for="quality-low">
+            <span class="quality-label">Low</span>
+            <span class="quality-detail">50% - Maximum compression</span>
+          </label>
+        </div>
+        <div class="quality-option">
+          <input type="radio" name="quality" id="quality-custom" value="custom">
+          <label for="quality-custom">
+            <span class="quality-label">Custom</span>
+            <span class="quality-detail">Choose your own</span>
+          </label>
+        </div>
+      </div>
+      <div class="custom-quality" id="customQuality" style="display: none;">
+        <label>Quality: <span class="quality-value" id="qualityValue">80%</span></label>
+        <input type="range" class="quality-slider" id="qualitySlider" min="10" max="100" value="80">
+      </div>
+    </section>
+
+    <!-- File Info -->
+    <div class="file-info" id="fileInfo">
+      <p class="file-name" id="fileName"></p>
+      <p class="file-size">Original size: <span id="originalSize"></span></p>
+    </div>
+
+    <!-- Preview Section -->
+    <section class="tool-section" id="previewSection" style="display: none;">
+      <h2 class="section-title">Preview</h2>
+      <div class="preview-container visible">
+        <div class="preview-box">
+          <span class="preview-label">Original</span>
+          <img id="originalPreview" class="preview-image" src="" alt="Original image">
+        </div>
+        <div class="preview-box">
+          <span class="preview-label">Compressed</span>
+          <img id="compressedPreview" class="preview-image" src="" alt="Compressed image">
+        </div>
+      </div>
+    </section>
+
+    <!-- Size Comparison -->
+    <div id="sizeComparison" style="display: none;">
+      <div class="size-comparison">
+        <div class="size-item">
+          <span class="size-label">Original</span>
+          <span class="size-value" id="compOriginalSize">-</span>
+        </div>
+        <div class="size-arrow">→</div>
+        <div class="size-item">
+          <span class="size-label">Compressed</span>
+          <span class="size-value" id="compCompressedSize">-</span>
+        </div>
+      </div>
+      <div class="savings" id="savingsInfo">-</div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="status" class="status"></div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons" id="actionButtons" style="display: none;">
+      <button id="compressBtn" class="btn-primary">
+        <i class="fas fa-compress"></i>
+        Compress Image
+      </button>
+      <button id="downloadBtn" class="btn-success" style="display: none;">
+        <i class="fas fa-download"></i>
+        Download Compressed Image
+      </button>
+      <button id="resetBtn" class="btn-secondary">
+        <i class="fas fa-redo"></i>
+        Start Over
+      </button>
+    </div>
+
+    <!-- Privacy Notice -->
+    <div class="privacy-notice">
+      <span class="privacy-notice-icon"><i class="fas fa-shield-alt"></i></span>
+      <div>
+        <strong>100% Private</strong><br>
+        Images are processed entirely in your browser using the Canvas API. No files are uploaded to any server. Your images never leave your device.
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="tools-footer">
+    <p>Personal tools by <a href="/">Jamshid Ganiev</a></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/image-compressor.js"></script>
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function updateThemeIcon() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      themeIcon.className = currentTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    });
+
+    updateThemeIcon();
+  </script>
+</body>
+</html>
