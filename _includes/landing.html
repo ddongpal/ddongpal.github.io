@@ -11,6 +11,15 @@
     <p>I&rsquo;m currently pursuing my master&rsquo;s degree in Artificial Intelligence in the Department of Electrical and Computer Engineering at Inha University, advised by Prof. <a href="https://cvl.inha.ac.kr/professor.html" target="_blank">Seung-Hwan Bae</a> in the <a href="https://cvl.inha.ac.kr/index.html" target="_blank">Vision & Learning Lab</a>. Before my graduate studies, I received my BS in Artificial Intelligence from the Department of Electrical and Computer Engineering at Inha University. My current research interests include object detection, parameter-efficient fine-tuning, and continual learning.</p>
 
     <div class="landing-contact">
+      {% if site.author.cv and site.author.cv != '' %}
+        <a href="{{ site.author.cv | relative_url }}" target="_blank" class="contact-link">
+          <i class="fas fa-file-alt"></i> CV
+        </a>
+      {% else %}
+        <span class="contact-link" style="opacity: 0.5; pointer-events: none;" aria-disabled="true">
+          <i class="fas fa-file-alt"></i> CV
+        </span>
+      {% endif %}
       {% if site.author.scholar %}
         <a href="{{ site.author.scholar }}" target="_blank" class="contact-link">
           <i class="fas fa-graduation-cap"></i> Scholar
