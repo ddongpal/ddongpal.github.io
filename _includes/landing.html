@@ -1,14 +1,14 @@
 <div class="landing-container">
   <div class="landing-header">
+    {% if site.author.image and site.author.image != '' %}
     <img src="{{ site.author.image }}" alt="{{ site.author.name }}" class="profile-photo">
+    {% endif %}
     <h1 class="landing-name">Hello, I&rsquo;m {{ site.author.name }}</h1>
   </div>
 
   <div class="landing-bio">
     <h2 class="section-heading">About</h2>
-    <p>I&rsquo;m currently pursuing my PhD in Artificial Intelligence in the Department of Electrical and Computer Engineering at Inha University, advised by Prof. <a href="https://cvl.inha.ac.kr/professor.html" target="_blank">Seung-Hwan Bae</a> in the <a href="https://cvl.inha.ac.kr/index.html" target="_blank">Vision & Learning Lab</a>. I&rsquo;m generally interested in computer vision and machine learning, with a recent focus on model compression, multimodal learning, and vision-language models (VLMs).</p>
-
-    <p>Before my graduate studies, I received my BS in Integrated Systems Engineering from Inha University.</p>
+    <p>I&rsquo;m currently pursuing my master&rsquo;s degree in Artificial Intelligence in the Department of Electrical and Computer Engineering at Inha University, advised by Prof. <a href="https://cvl.inha.ac.kr/professor.html" target="_blank">Seung-Hwan Bae</a> in the <a href="https://cvl.inha.ac.kr/index.html" target="_blank">Vision & Learning Lab</a>. My research interests include object detection, parameter-efficient fine-tuning (PEFT), and continual learning.</p>
 
     <div class="landing-contact">
       {% if site.author.scholar %}
@@ -44,13 +44,11 @@
       {%- for publication in year_group.items -%}
       {%- assign title_link = publication.paper | default: publication.webpage -%}
       <li class="pub-row">
+        {%- if publication.image and publication.image != '' -%}
         <div class="pub-row-thumb">
-          {%- if publication.image and publication.image != '' -%}
-            <img src="{{ publication.image }}" alt="{{ publication.name }}" loading="lazy">
-          {%- else -%}
-            <div class="pub-row-thumb-placeholder">Soon</div>
-          {%- endif -%}
+          <img src="{{ publication.image }}" alt="{{ publication.name }}" loading="lazy">
         </div>
+        {%- endif -%}
         <div class="pub-row-body">
           <h3 class="pub-row-title">
             {%- if title_link and title_link != '' -%}
@@ -80,5 +78,3 @@
   </div>
 
 </div>
-
-{% include analytics.html %}
